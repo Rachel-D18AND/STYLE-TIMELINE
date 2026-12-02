@@ -28,6 +28,8 @@ header a.back{display:inline-block;margin-top:10px;font-size:12px;color:#4a4441;
 .chip{font-size:12px;font-weight:600;padding:5px 11px;border-radius:100px;border:1px solid var(--line);background:#fff;color:#6b625c;cursor:pointer;}
 .chip b{font-weight:700;color:#a09792;margin-left:2px;}
 .chip.active{background:#4a4441;border-color:#4a4441;color:#fff;} .chip.active b{color:#e5dad5;}
+.chip.latest{border-color:var(--gone);color:var(--goneink);background:#fdf5f3;} .chip.latest b{color:var(--goneink);}
+.chip.latest.active{background:var(--goneink);border-color:var(--goneink);color:#fff;} .chip.latest.active b{color:#fff;}
 .crow input[type=text]{border:1px solid var(--line);border-radius:8px;padding:7px 11px;font-size:13px;width:240px;}
 .crow select{border:1px solid var(--line);border-radius:8px;padding:6px 9px;font-size:12px;background:#fff;}
 .cnt{margin-left:auto;font-size:12px;color:var(--soft);}
@@ -95,7 +97,7 @@ footer{text-align:center;color:#aaa;font-size:12px;padding:20px;}
       <span class="cnt" id="cnt"></span>
     </div>
     <div class="crow" data-group="status"><span class="lbl">상태</span>
-      <button class="chip active" data-val="all">전체</button><button class="chip" data-val="live">Live</button><button class="chip" data-val="gone">Discontinued</button><button class="chip" data-val="recent" title="9/11 이후(9/30, 10/14, 11/4, 11/18, 12/2)에 내려간 스타일">9/11 이후 새로 내려감 <b>33</b></button>
+      <button class="chip active" data-val="all">전체</button><button class="chip" data-val="live">Live</button><button class="chip" data-val="gone">Discontinued</button><button class="chip" data-val="recent" title="9/11 이후(9/30, 10/14, 11/4, 11/18, 12/2)에 내려간 스타일">9/11 이후 새로 내려감 <b>33</b></button><button class="chip latest" data-val="latest" title="11/18 조사 이후 12/2 확인에서 내려간 스타일">12/2 새로 내려감 <b>18</b></button>
     </div>
     <div class="crow" data-group="set"><span class="lbl">입고 SET</span><button class='chip active' data-val='all'>전체 SET</button><button class='chip' data-val='1.1'>1.1 <b>2</b></button><button class='chip' data-val='2.1'>2.1 <b>20</b></button><button class='chip' data-val='3.1'>3.1 <b>10</b></button><button class='chip' data-val='4.1'>4.1 <b>1</b></button><button class='chip' data-val='5.1'>5.1 <b>7</b></button><button class='chip' data-val='6.1'>6.1 <b>11</b></button><button class='chip' data-val='7.1'>7.1 <b>5</b></button><button class='chip' data-val='8.1'>8.1 <b>1</b></button><button class='chip' data-val='9.1'>9.1 <b>28</b></button><button class='chip' data-val='10.1'>10.1 <b>7</b></button><button class='chip' data-val='11.1'>11.1 <b>14</b></button><button class='chip' data-val='CF'>CF <b>2</b></button></div>
     <div class="crow" data-group="section"><span class="lbl">섹션</span><button class='chip active' data-val='all'>전체</button><button class='chip' data-val='TOPS'>TOPS <b>61</b></button><button class='chip' data-val='BOTTOMS'>BOTTOMS <b>7</b></button><button class='chip' data-val='DRESS'>DRESS <b>8</b></button><button class='chip' data-val='NON-CAD'>NON-CAD <b>32</b></button></div>
@@ -897,6 +899,7 @@ footer{text-align:center;color:#aaa;font-size:12px;padding:20px;}
       if (state.status === 'live' && r.dataset.status !== 'live') ok = false;
       if (state.status === 'gone' && r.dataset.status !== 'gone') ok = false;
       if (state.status === 'recent' && !(r.dataset.status === 'gone' && r.dataset.gone !== '~9/11')) ok = false;
+      if (state.status === 'latest' && !(r.dataset.status === 'gone' && r.dataset.gone === '11/18~12/2')) ok = false;
       if (state.set !== 'all' && r.dataset.set !== state.set) ok = false;
       if (state.section !== 'all' && r.dataset.section !== state.section) ok = false;
       if (state.round !== 'all' && (' ' + r.dataset.round + ' ').indexOf(' ' + state.round + ' ') < 0) ok = false;
